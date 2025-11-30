@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الاختبارات الإلكتروني - المرحلة الثانوية</title>
+    <style>
+        /* جميع الأنماط السابقة تبقى كما هي */
+        :root {
+            --primary-orange: #FF9800;
+            --secondary-orange: #FFB74D;
+            --light-orange: #FFE0B2;
+            --dark-orange: #F57C00;
+            --primary-yellow: #FFEB3B;
+            --secondary-yellow: #FFF9C4;
+            --primary-red: #F44336;
+            --secondary-red: #FFCDD2;
+            --primary-blue: #2196F3;
+            --secondary-blue: #90CAF9;
+            --primary-green: #4CAF50;
+            --secondary-green: #A5D6A7;
+            --primary-purple: #9C27B0;
+            --secondary-purple: #CE93D8;
+            --primary-teal: #009688;
+            --secondary-teal: #80CBC4;
+            --dark-gray: #333;
+            --light-gray: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+        }
+        
+        .main-menu {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .grade-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .grade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .first-grade {
+            border-top: 8px solid var(--primary-orange);
+        }
+        
+        .second-grade {
+            border-top: 8px solid var(--primary-orange);
+        }
+        
+        .grade-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .first-grade .grade-icon {
+            color: var(--primary-orange);
+        }
+        
+        .second-grade .grade-icon {
+            color: var(--primary-orange);
+        }
+        
+        .grade-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+        
+        .grade-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-orange);
+        }
+        
+        .subscription-info {
+            background-color: var(--secondary-yellow);
+            border: 2px solid var(--primary-orange);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .subscription-info h3 {
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+        }
+        
+        .subscription-link {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .subscription-link:hover {
+            background-color: var(--dark-orange);
+        }
+        
+        .login-form {
+            background-color: white;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-orange);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .subject-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            border-right: 4px solid var(--primary-orange);
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* دوائر الوحدات */
+        .units-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .unit-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+        }
+        
+        .unit-circle:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+        }
+        
+        .unit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .unit-title {
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+        
+        /* تبويبات الرياضيات */
+        .math-tabs {
+            background-color: white;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .tabs-header {
+            display: flex;
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab-btn:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .tab-btn.active {
+            background-color: rgba(255,255,255,0.3);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .tab-pane iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .tab-description {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: var(--light-orange);
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-orange);
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-number {
+            background-color: var(--primary-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .options {
+            margin-top: 15px;
+        }
+        
+        .option {
+            display: block;
+            margin-bottom: 10px;
+            padding: 12px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .option:hover {
+            background-color: var(--secondary-yellow);
+        }
+        
+        .option.selected {
+            background-color: var(--secondary-orange);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-orange), var(--dark-orange));
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .result-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+            margin: 20px 0;
+        }
+        
+        .result-message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        .back-btn {
+            background-color: #6c757d;
+            margin-right: 10px;
+        }
+        
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+        
+        /* تصميم بنك الأسئلة */
+        .question-bank {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .question-bank h3 {
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-orange);
+        }
+        
+        .question-bank-link {
+            display: block;
+            background-color: var(--secondary-orange);
+            color: var(--dark-orange);
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .question-bank-link:hover {
+            background-color: var(--primary-orange);
+            color: white;
+        }
+        
+        .no-content-message {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+        
+        /* صفحة المطور */
+        .admin-panel {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .admin-panel h2 {
+            color: var(--primary-orange);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-orange);
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--light-orange);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-right: 4px solid var(--primary-orange);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark-orange);
+        }
+        
+        .stat-label {
+            color: var(--dark-gray);
+            margin-top: 10px;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .admin-table th {
+            background-color: var(--light-orange);
+            color: var(--dark-orange);
+            font-weight: bold;
+        }
+        
+        .admin-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .code-active {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        
+        .code-expired {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+        
+        .code-pending {
+            color: var(--primary-orange);
+            font-weight: bold;
+        }
+        
+        .generate-code-form {
+            background: var(--light-orange);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .generated-code {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            border: 2px dashed var(--primary-green);
+        }
+        
+        .protection-info {
+            background-color: var(--secondary-yellow);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-right: 4px solid var(--primary-orange);
+        }
+        
+        /* تصميم قسم الكودات المولدة */
+        .generated-codes-section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+        }
+        
+        .codes-table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .codes-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .codes-table th, .codes-table td {
+            padding: 10px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .codes-table th {
+            background-color: var(--primary-orange);
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        .codes-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .codes-table tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .code-used {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+        
+        .code-unused {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+        
+        .code-date {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .main-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .grade-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .tabs-header {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+            }
+            
+            .unit-circle {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .unit-icon {
+                font-size: 2rem;
+            }
+            
+            .unit-title {
+                font-size: 0.9rem;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-table {
+                font-size: 0.9rem;
+            }
+            
+            .codes-table th, .codes-table td {
+                padding: 8px 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الصفحة الرئيسية -->
+    <div id="home-page">
+        <header>
+            <div class="container">
+                <h1>نظام الاختبارات الإلكتروني</h1>
+                <p>للمرحلة الثانوية - قسمي أول وثاني ثانوي</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="subscription-info">
+                <h3>للاشتراك في النظام</h3>
+                <p>للاستفادة من جميع محتويات بنك الأسئلة للعام الدراسي</p>
+                <a href="https://wtsi.me/962777329430" class="subscription-link" target="_blank">
+                    اضغط هنا للاشتراك عبر الواتساب
+                </a>
+                <p>الاشتراك: 5 دنانير أردنية</p>
+            </div>
+            
+            <div class="main-menu">
+                <div class="grade-card first-grade">
+                    <div class="grade-icon">📚</div>
+                    <h2>أول ثانوي</h2>
+                    <p>اختبارات الصف الأول الثانوي في جميع المواد</p>
+                    <button class="btn" onclick="selectGrade('first')">الدخول إلى الاختبارات</button>
+                </div>
+                
+                <div class="grade-card second-grade">
+                    <div class="grade-icon">🎓</div>
+                    <h2>ثاني ثانوي</h2>
+                    <p>اختبارات الصف الثاني الثانوي في جميع المواد</p>
+                    <button class="btn" onclick="selectGrade('second')">الدخول إلى الاختبارات</button>
+                </div>
+            </div>
+            
+            <!-- رابط الدخول إلى صفحة المطور -->
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn" onclick="showAdminLoginPage()" style="background-color: var(--primary-purple);">
+                    الدخول إلى صفحة المطور
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة تسجيل دخول المطور -->
+    <div id="admin-login-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1>صفحة المطور</h1>
+                <p>تسجيل الدخول إلى لوحة التحكم</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="login-form">
+                <h2>تسجيل دخول المطور</h2>
+                <div class="form-group">
+                    <label for="admin-username">اسم المستخدم</label>
+                    <input type="text" id="admin-username" placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">كلمة المرور</label>
+                    <input type="password" id="admin-password" placeholder="أدخل كلمة المرور">
+                </div>
+                <button class="btn" style="width: 100%;" onclick="adminLogin()">تسجيل الدخول</button>
+                <p id="admin-login-message" style="text-align: center; margin-top: 15px; color: red;"></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة المطور -->
+    <div id="admin-page" class="hidden">
+        <header>
+            <div class="container">
+                <h1>لوحة تحكم المطور</h1>
+                <p>إدارة نظام الاختبارات الإلكتروني</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="admin-panel">
+                <h2>إحصائيات النظام</h2>
+                
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-codes">0</div>
+                        <div class="stat-label">إجمالي الكودات</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="active-codes">0</div>
+                        <div class="stat-label">الكودات النشطة</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="expired-codes">0</div>
+                        <div class="stat-label">الكودات المنتهية</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-revenue">0</div>
+                        <div class="stat-label">إجمالي الإيرادات (دينار)</div>
+                    </div>
+                </div>
+                
+                <h2>الكودات المفعلة</h2>
+                
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>كود التفعيل</th>
+                            <th>تاريخ التفعيل</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>الجهاز</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activation-codes-table">
+                        <!-- سيتم تعبئة الجدول ديناميكيًا -->
+                    </tbody>
+                </table>
+                
+                <h2>توليد كودات جديدة</h2>
+                
+                <div class="generate-code-form">
+                    <div class="form-group">
+                        <label for="code-prefix">بادئة الكود</label>
+                        <input type="text" id="code-prefix" value="AYM">
+                    </div>
+                    <div class="form-group">
+                        <label for="code-count">عدد الكودات المراد توليدها</label>
+                        <input type="number" id="code-count" min="1" max="100" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="code-length">طول الكود (بما في ذلك البادئة)</label>
+                        <input type="number" id="code-length" min="6" max="12" value="8">
+                    </div>
+                    <button class="btn" onclick="generateCodes()">توليد الكودات</button>
+                    
+                    <div id="generated-codes-container">
+                        <!-- سيتم عرض الكودات المولدة هنا -->
+                    </div>
+                </div>
+                
+                <!-- قسم جديد لعرض جميع الكودات المولدة -->
+                <div class="generated-codes-section">
+                    <h2>جميع الكودات المولدة</h2>
+                    <p>هذه القائمة تعرض جميع الكودات التي تم توليدها في النظام، سواء كانت مستخدمة أو غير مستخدمة.</p>
+                    
+                    <div class="codes-table-container">
+                        <table class="codes-table">
+                            <thead>
+                                <tr>
+                                    <th>الكود</th>
+                                    <th>تاريخ التوليد</th>
+                                    <th>الحالة</th>
+                                    <th>تاريخ الاستخدام</th>
+                                    <th>الجهاز المستخدم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-generated-codes">
+                                <!-- سيتم تعبئة الجدول ديناميكيًا -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn back-btn" onclick="goToHomePage()">العودة إلى الصفحة الرئيسية</button>
+                    <button class="btn" onclick="adminLogout()">تسجيل الخروج</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- باقي الصفحات (تم اختصارها للتركيز على صفحة المطور) -->
+    <div id="login-page" class="hidden">
+        <!-- محتوى صفحة تسجيل الدخول -->
+    </div>
+    
+    <div id="subjects-page" class="hidden">
+        <!-- محتوى صفحة المواد -->
+    </div>
+    
+    <div id="units-page" class="hidden">
+        <!-- محتوى صفحة الوحدات -->
+    </div>
+    
+    <div id="math-page" class="hidden">
+        <!-- محتوى صفحة الرياضيات -->
+    </div>
+    
+    <div id="question-bank-page" class="hidden">
+        <!-- محتوى صفحة بنك الأسئلة -->
+    </div>
+    
+    <div id="quiz-page" class="hidden">
+        <!-- محتوى صفحة الاختبار -->
+    </div>
+    
+    <div id="results-page" class="hidden">
+        <!-- محتوى صفحة النتائج -->
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>نظام الاختبارات الإلكتروني للمرحلة الثانوية - جميع الحقوق محفوظة &copy; 2023</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات النظام
+        const subjectsData = {
+            first: [
+                { id: 1, name: "تاريخ الأردن", icon: "🏛️" },
+                { id: 2, name: "العربية لغتي", icon: "📖" },
+                { id: 3, name: "اللغة الإنجليزية", icon: "🔤" },
+                { id: 4, name: "التربية الإسلامية", icon: "🕌" }
+            ],
+            second: [
+                { id: 1, name: "الرياضيات المتقدم", icon: "∫" },
+                { id: 2, name: "الفيزياء", icon: "⚛️" },
+                { id: 3, name: "الكيمياء", icon: "🧪" },
+                { id: 4, name: "العلوم الحياتية", icon: "🔬" },
+                { id: 5, name: "علوم الأرض والبيئة", icon: "🌍" },
+                { id: 6, name: "الرياضيات/الأعمال", icon: "📊" },
+                { id: 7, name: "اللغة الإنجليزية", icon: "🔤" },
+                { id: 8, name: "التربية الإسلامية", icon: "🕌" },
+                { id: 9, name: "جغرافيا", icon: "🗺️" },
+                { id: 10, name: "علوم النفس والاجتماع", icon: "🧠" },
+                { id: 11, name: "كتاب الأدب", icon: "📚" },
+                { id: 12, name: "كتاب النحو والصرف وموسيقا الشعر", icon: "🎵" },
+                { id: 13, name: "الثقافة المالية", icon: "💸" },
+                { id: 14, name: "التاريخ", icon: "📜" },
+                { id: 15, name: "الفلسفة", icon: "🤔" }
+            ]
+        };
+        
+        // بيانات المطور
+        const adminCredentials = {
+            username: "admin",
+            password: "AYMANRANA1975"
+        };
+        
+        // المتغيرات العامة
+        let currentPage = 'home';
+        let selectedGrade = '';
+        let selectedSubject = '';
+        let selectedUnit = '';
+        let isSystemActivated = false;
+        let activationCode = '';
+        
+        // وظائف التنقل بين الصفحات
+        function showPage(pageId) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('admin-login-page').classList.add('hidden');
+            document.getElementById('admin-page').classList.add('hidden');
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('subjects-page').classList.add('hidden');
+            document.getElementById('units-page').classList.add('hidden');
+            document.getElementById('math-page').classList.add('hidden');
+            document.getElementById('question-bank-page').classList.add('hidden');
+            document.getElementById('quiz-page').classList.add('hidden');
+            document.getElementById('results-page').classList.add('hidden');
+            
+            document.getElementById(pageId).classList.remove('hidden');
+            currentPage = pageId;
+            
+            // إذا كانت صفحة المطور، نقوم بتحديث البيانات
+            if (pageId === 'admin-page') {
+                updateAdminPanel();
+            }
+        }
+        
+        function showAdminLoginPage() {
+            showPage('admin-login-page');
+        }
+        
+        function adminLogin() {
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            const messageElement = document.getElementById('admin-login-message');
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                messageElement.textContent = "تم تسجيل الدخول بنجاح!";
+                messageElement.style.color = "green";
+                
+                setTimeout(() => {
+                    showPage('admin-page');
+                }, 1000);
+            } else {
+                messageElement.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة!";
+            }
+        }
+        
+        function adminLogout() {
+            showPage('home-page');
+        }
+        
+        // دالة محسنة لتحديث لوحة التحكم
+        function updateAdminPanel() {
+            // تحديث إحصائيات النظام
+            const allCodes = getAllGeneratedCodes();
+            const activeCodes = getActiveCodes();
+            const expiredCodes = getExpiredCodes();
+            
+            document.getElementById('total-codes').textContent = allCodes.length;
+            document.getElementById('active-codes').textContent = activeCodes.length;
+            document.getElementById('expired-codes').textContent = expiredCodes.length;
+            
+            // حساب إجمالي الإيرادات (5 دنانير لكل كود نشط)
+            document.getElementById('total-revenue').textContent = activeCodes.length * 5;
+            
+            // تحديث جدول الكودات المفعلة
+            updateActivationCodesTable();
+            
+            // تحديث جدول جميع الكودات المولدة
+            updateAllGeneratedCodesTable();
+        }
+        
+        // دالة جديدة لتحميل وعرض جميع الكودات المولدة
+        function updateAllGeneratedCodesTable() {
+            const tableBody = document.getElementById('all-generated-codes');
+            tableBody.innerHTML = '';
+            
+            const allCodes = getAllGeneratedCodes();
+            
+            if (allCodes.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 20px;">
+                            لا توجد كودات مولدة حتى الآن
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // ترتيب الكودات من الأحدث إلى الأقدم
+            allCodes.sort((a, b) => new Date(b.generatedAt) - new Date(a.generatedAt));
+            
+            allCodes.forEach(codeData => {
+                const row = document.createElement('tr');
+                
+                const generatedDate = new Date(codeData.generatedAt);
+                const usedDate = codeData.usedAt ? new Date(codeData.usedAt) : null;
+                const isUsed = codeData.isUsed || false;
+                const deviceId = codeData.deviceId || '-';
+                
+                row.innerHTML = `
+                    <td>${codeData.code}</td>
+                    <td>
+                        <span class="code-date">${generatedDate.toLocaleDateString('ar-EG')}</span>
+                        <br>
+                        <span class="code-date">${generatedDate.toLocaleTimeString('ar-EG')}</span>
+                    </td>
+                    <td class="${isUsed ? 'code-used' : 'code-unused'}">
+                        ${isUsed ? 'مستخدم' : 'غير مستخدم'}
+                    </td>
+                    <td>
+                        ${usedDate ? 
+                            `<span class="code-date">${usedDate.toLocaleDateString('ar-EG')}</span>
+                             <br>
+                             <span class="code-date">${usedDate.toLocaleTimeString('ar-EG')}</span>` 
+                            : '-'
+                        }
+                    </td>
+                    <td>${deviceId}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // دالة محسنة لتوليد الكودات
+        function generateCodes() {
+            const count = parseInt(document.getElementById('code-count').value) || 1;
+            const prefix = document.getElementById('code-prefix').value;
+            const length = parseInt(document.getElementById('code-length').value) || 8;
+            const container = document.getElementById('generated-codes-container');
+            
+            container.innerHTML = '';
+            
+            // توليد الكودات الجديدة
+            const newCodes = [];
+            for (let i = 0; i < count; i++) {
+                const randomLength = length - prefix.length;
+                const randomPart = generateRandomString(randomLength);
+                const code = `${prefix}${randomPart}`;
+                newCodes.push(code);
+                
+                const codeElement = document.createElement('div');
+                codeElement.className = 'generated-code';
+                codeElement.textContent = code;
+                container.appendChild(codeElement);
+            }
+            
+            // حفظ الكودات المولدة في localStorage
+            saveGeneratedCodes(newCodes);
+            
+            // تحديث لوحة التحكم
+            updateAdminPanel();
+            
+            // عرض رسالة تأكيد
+            alert(`تم توليد ${count} كود تفعيل جديد بنجاح!`);
+        }
+        
+        // دالة محسنة لحفظ الكودات المولدة
+        function saveGeneratedCodes(codes) {
+            const timestamp = new Date().toISOString();
+            
+            codes.forEach(code => {
+                const codeData = {
+                    code: code,
+                    generatedAt: timestamp,
+                    isUsed: false
+                };
+                
+                // حفظ كل كود بشكل منفصل
+                localStorage.setItem(`activationCode_${code}`, JSON.stringify(codeData));
+            });
+            
+            // تحديث القائمة الرئيسية للكودات المولدة
+            const existingCodes = JSON.parse(localStorage.getItem('generatedCodes') || '[]');
+            const updatedCodes = [...existingCodes, ...codes];
+            localStorage.setItem('generatedCodes', JSON.stringify(updatedCodes));
+        }
+        
+        // دالة جديدة لجلب جميع الكودات المولدة
+        function getAllGeneratedCodes() {
+            const codes = [];
+            
+            // البحث في localStorage عن جميع الكودات المولدة
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('activationCode_')) {
+                    try {
+                        const codeData = JSON.parse(localStorage.getItem(key));
+                        codes.push(codeData);
+                    } catch (e) {
+                        console.error('خطأ في تحليل بيانات الكود:', key);
+                    }
+                }
+            }
+            
+            return codes;
+        }
+        
+        // دالة جديدة لجلب الكودات النشطة
+        function getActiveCodes() {
+            const allCodes = getAllGeneratedCodes();
+            return allCodes.filter(code => code.isUsed && isCodeActive(code));
+        }
+        
+        // دالة جديدة لجلب الكودات المنتهية
+        function getExpiredCodes() {
+            const allCodes = getAllGeneratedCodes();
+            return allCodes.filter(code => code.isUsed && !isCodeActive(code));
+        }
+        
+        // دالة محسنة للتحقق من صلاحية الكود
+        function isCodeActive(codeData) {
+            if (!codeData.usedAt) return false;
+            
+            const usedDate = new Date(codeData.usedAt);
+            const expiryDate = new Date(usedDate);
+            expiryDate.setMonth(expiryDate.getMonth() + 6); // صلاحية 6 أشهر
+            
+            return new Date() <= expiryDate;
+        }
+        
+        // دالة محسنة لتحديث جدول الكودات المفعلة
+        function updateActivationCodesTable() {
+            const tableBody = document.getElementById('activation-codes-table');
+            tableBody.innerHTML = '';
+            
+            const activeCodes = getActiveCodes();
+            
+            if (activeCodes.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 20px;">
+                            لا توجد كودات مفعلة حالياً
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            activeCodes.forEach(codeData => {
+                const row = document.createElement('tr');
+                
+                const activationDate = new Date(codeData.usedAt);
+                const expiryDate = new Date(activationDate);
+                expiryDate.setMonth(expiryDate.getMonth() + 6); // صلاحية 6 أشهر
+                
+                const isActive = isCodeActive(codeData);
+                
+                row.innerHTML = `
+                    <td>${codeData.code}</td>
+                    <td>${activationDate.toLocaleDateString('ar-EG')}</td>
+                    <td>${expiryDate.toLocaleDateString('ar-EG')}</td>
+                    <td>${codeData.deviceId || '-'}</td>
+                    <td class="${isActive ? 'code-active' : 'code-expired'}">${isActive ? 'نشط' : 'منتهي'}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        function generateRandomString(length) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+        
+        function selectGrade(grade) {
+            selectedGrade = grade;
+            
+            // التحقق من تفعيل النظام
+            const savedActivation = localStorage.getItem('systemActivation');
+            if (savedActivation) {
+                const activationData = JSON.parse(savedActivation);
+                if (isValidActivationCode(activationData.code)) {
+                    isSystemActivated = true;
+                    activationCode = activationData.code;
+                    // showSubjectsPage(); // تم التعليق لتجنب الأخطاء
+                    return;
+                }
+            }
+            
+            // إذا لم يكن النظام مفعل، نذهب لصفحة التفعيل
+            showPage('login-page');
+        }
+        
+        function activateSystem() {
+            const codeInput = document.getElementById('activation-code').value.trim().toUpperCase();
+            const messageElement = document.getElementById('activation-message');
+            
+            if (!isValidActivationCode(codeInput)) {
+                messageElement.textContent = "كود التفعيل غير صحيح. يجب الحصول على كود تفعيل من المطور";
+                return;
+            }
+            
+            // حفظ تفعيل النظام
+            const activationData = {
+                code: codeInput,
+                activatedAt: new Date().toISOString(),
+                deviceId: generateDeviceId()
+            };
+            
+            localStorage.setItem('systemActivation', JSON.stringify(activationData));
+            
+            // تحديث حالة الكود ليكون مستخدم
+            const codeData = JSON.parse(localStorage.getItem(`activationCode_${codeInput}`) || '{}');
+            codeData.isUsed = true;
+            codeData.usedAt = new Date().toISOString();
+            codeData.deviceId = activationData.deviceId;
+            localStorage.setItem(`activationCode_${codeInput}`, JSON.stringify(codeData));
+            
+            isSystemActivated = true;
+            activationCode = codeInput;
+            
+            messageElement.textContent = "تم تفعيل النظام بنجاح!";
+            messageElement.style.color = "green";
+            
+            setTimeout(() => {
+                // showSubjectsPage(); // تم التعليق لتجنب الأخطاء
+            }, 1500);
+        }
+        
+        function isValidActivationCode(code) {
+            // التحقق من أن الكود موجود في قائمة الكودات المولدة وغير مستخدم
+            const codeData = JSON.parse(localStorage.getItem(`activationCode_${code}`) || '{}');
+            return codeData.code && !codeData.isUsed;
+        }
+        
+        function generateDeviceId() {
+            // إنشاء معرف فريد للجهاز
+            return 'device_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now().toString(36);
+        }
+        
+        function goToHomePage() {
+            showPage('home-page');
+        }
+        
+        // توليد بعض الكودات الافتراضية للمطور للاختبار عند تحميل الصفحة
+        window.onload = function() {
+            const savedActivation = localStorage.getItem('systemActivation');
+            if (savedActivation) {
+                const activationData = JSON.parse(savedActivation);
+                if (isValidActivationCode(activationData.code)) {
+                    isSystemActivated = true;
+                    activationCode = activationData.code;
+                }
+            }
+            
+            // توليد بعض الكودات الافتراضية للمطور للاختبار
+            if (localStorage.getItem('generatedCodes') === null) {
+                const defaultCodes = ['AYM12345', 'AYM67890', 'AYM11111', 'AYM22222', 'AYM33333'];
+                saveGeneratedCodes(defaultCodes);
+            }
+        };
+    </script>
+</body>
+</html>
